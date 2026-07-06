@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A premium, glassmorphic, and feature-rich personal task manager to organize, track, and complete your daily goals with style.">
+  <meta name="keywords" content="task manager, todo app, productivity, organization, daily planner, glassmorphism">
+  <title>AuraTask // Premium Personal Task Manager</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Decorative Blurs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div class="app-container">
+    <!-- SIDEBAR / STATS PANEL -->
+    <aside class="sidebar-panel">
+      <div class="brand">
+        <div class="brand-logo">
+          <i data-lucide="sparkles"></i>
+        </div>
+        <h1>AuraTask</h1>
+      </div>
+      
+      <div class="profile-card">
+        <div class="welcome-text">
+          <span class="greeting" id="greeting-text">Hello, Explorer</span>
+          <h2 class="date-display" id="date-display">Saturday, July 4</h2>
+        </div>
+      </div>
+      
+      <div class="stats-card">
+        <h3>Today's Analytics</h3>
+        <div class="progress-container">
+          <div class="progress-radial-wrapper">
+            <svg class="progress-ring" width="120" height="120">
+              <circle class="progress-ring-bg" stroke="rgba(255, 255, 255, 0.05)" stroke-width="8" fill="transparent" r="50" cx="60" cy="60" />
+              <circle class="progress-ring-bar" id="progress-bar-circle" stroke="url(#gradient-accent)" stroke-width="8" stroke-dasharray="314.16" stroke-dashoffset="314.16" stroke-linecap="round" fill="transparent" r="50" cx="60" cy="60" />
+              <defs>
+                <linearGradient id="gradient-accent" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#8b5cf6" />
+                  <stop offset="100%" stop-color="#3b82f6" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="progress-percentage-label">
+              <span id="progress-percentage">0%</span>
+              <small>Completed</small>
+            </div>
+          </div>
+        </div>
+        
+        <div class="stats-numerical">
+          <div class="stat-item">
+            <span class="stat-val" id="stats-total">0</span>
+            <span class="stat-lbl">Total Tasks</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-val" id="stats-completed">0</span>
+            <span class="stat-lbl">Completed</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="theme-card">
+        <h3>Theme Accent</h3>
+        <div class="theme-bubbles">
+          <button class="theme-bubble active" data-theme="violet" title="Aura Violet" style="background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);" aria-label="Aura Violet Theme"></button>
+          <button class="theme-bubble" data-theme="emerald" title="Emerald Glow" style="background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);" aria-label="Emerald Glow Theme"></button>
+          <button class="theme-bubble" data-theme="rose" title="Sunset Rose" style="background: linear-gradient(135deg, #f43f5e 0%, #f59e0b 100%);" aria-label="Sunset Rose Theme"></button>
+          <button class="theme-bubble" data-theme="cyan" title="Midnight Cyan" style="background: linear-gradient(135deg, #06b6d4 0%, #6366f1 100%);" aria-label="Midnight Cyan Theme"></button>
+        </div>
+      </div>
+      
+      <div class="motivational-quote">
+        <i data-lucide="quote" class="quote-icon"></i>
+        <p id="quote-text">"The secret of getting ahead is getting started."</p>
+        <span id="quote-author">— Mark Twain</span>
+      </div>
+    </aside>
+
+    <!-- MAIN TASK BOARD -->
+    <main class="main-content">
+      <!-- TOP ACTION BAR -->
+      <header class="top-bar">
+        <div class="search-box">
+          <i data-lucide="search" class="search-icon"></i>
+          <input type="text" id="search-input" placeholder="Search tasks by name, category, tags..." aria-label="Search tasks">
+        </div>
+        
+        <div class="sort-wrapper">
+          <label for="sort-select"><i data-lucide="sliders-horizontal"></i> Sort by</label>
+          <select id="sort-select" aria-label="Sort tasks">
+            <option value="created-desc">Newest First</option>
+            <option value="created-asc">Oldest First</option>
+            <option value="priority-desc">High Priority First</option>
+            <option value="priority-asc">Low Priority First</option>
+            <option value="due-asc">Upcoming Due Date</option>
+          </select>
+        </div>
+      </header>
+
+      <!-- TASK CREATION BLOCK -->
+      <section class="creation-panel card">
+        <div class="card-header">
+          <h2><i data-lucide="plus-circle" class="header-icon"></i> Create New Task</h2>
+        </div>
+        
+        <form id="task-form" class="task-form">
+          <div class="input-row-main">
+            <input type="text" id="task-title" placeholder="What needs to be done?" required aria-label="Task title">
+            <button type="submit" class="btn btn-primary" id="btn-add-task">
+              <span>Add Task</span>
+              <i data-lucide="plus"></i>
+            </button>
+          </div>
+          
+          <div class="input-row-details">
+            <!-- Category selection -->
+            <div class="form-group">
+              <label for="task-category">Category</label>
+              <div class="custom-select-wrapper">
+                <i data-lucide="tag" class="field-icon"></i>
+                <select id="task-category" aria-label="Task Category">
+                  <option value="Personal">Personal</option>
+                  <option value="Work">Work</option>
+                  <option value="Health">Health</option>
+                  <option value="Study">Study</option>
+                  <option value="Finance">Finance</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Priority selection -->
+            <div class="form-group">
+              <label for="task-priority">Priority</label>
+              <div class="custom-select-wrapper">
+                <i data-lucide="flag" class="field-icon"></i>
+                <select id="task-priority" aria-label="Task Priority">
+                  <option value="low">Low Priority</option>
+                  <option value="medium" selected>Medium Priority</option>
+                  <option value="high">High Priority</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Due Date selection -->
+            <div class="form-group">
+              <label for="task-due-date">Due Date</label>
+              <div class="custom-select-wrapper">
+                <i data-lucide="calendar" class="field-icon"></i>
+                <input type="date" id="task-due-date" aria-label="Task Due Date">
+              </div>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- FILTER CHIPS & ACTIVE STATE CONTROLS -->
+      <section class="filters-bar">
+        <div class="filter-chips">
+          <button class="chip active" data-filter="all">
+            <span>All Tasks</span>
+            <span class="chip-count" id="count-all">0</span>
+          </button>
+          <button class="chip" data-filter="active">
+            <span>Active</span>
+            <span class="chip-count" id="count-active">0</span>
+          </button>
+          <button class="chip" data-filter="completed">
+            <span>Completed</span>
+            <span class="chip-count" id="count-completed">0</span>
+          </button>
+        </div>
+        
+        <button class="btn btn-secondary btn-small" id="btn-clear-completed" disabled>
+          <i data-lucide="trash-2"></i>
+          <span>Clear Completed</span>
+        </button>
+      </section>
+
+      <!-- TASK BOARDS -->
+      <section class="tasks-container">
+        <!-- TODAY'S FOCUS BOARD -->
+        <div class="board-column" id="today-focus-column">
+          <div class="board-header">
+            <h3>
+              <span class="indicator-dot focus"></span>
+              <span>Today's Focus Tasks</span>
+            </h3>
+            <span class="board-count" id="count-focus">0</span>
+          </div>
+          <div class="task-list" id="today-focus-list" data-list="focus">
+            <!-- Dynamic elements injected here -->
+            <div class="empty-state">
+              <i data-lucide="check-circle-2"></i>
+              <p>No focus tasks for today. Add high priority or today's tasks!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ALL OTHER TASKS BOARD -->
+        <div class="board-column" id="general-tasks-column">
+          <div class="board-header">
+            <h3>
+              <span class="indicator-dot future"></span>
+              <span>Scheduled & General Tasks</span>
+            </h3>
+            <span class="board-count" id="count-general">0</span>
+          </div>
+          <div class="task-list" id="general-tasks-list" data-list="general">
+            <!-- Dynamic elements injected here -->
+            <div class="empty-state">
+              <i data-lucide="calendar-days"></i>
+              <p>No other scheduled tasks. Keep up the good work!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- App Script -->
+  <script src="app.js"></script>
+</body>
+</html>
